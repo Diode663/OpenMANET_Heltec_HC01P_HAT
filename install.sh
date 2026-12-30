@@ -24,7 +24,7 @@ cp heltec-hc01p-spi.dtbo "$BOOT/overlays/"
 [ -f "$BOOT/distroconfig.txt.orig" ] || cp "$BOOT/distroconfig.txt" "$BOOT/distroconfig.txt.orig"
 [ -f "$BOOT/config.txt.orig" ] || cp "$BOOT/config.txt" "$BOOT/config.txt.orig"
 
-sed -i 's/^dtoverlay=mm610x-spi[[:space:]]*$/dtoverlay=heltec-hc01p-spi/' "$BOOT/distroconfig.txt"
+sed -i -E 's/^dtoverlay=mm610x-spi(,|[[:space:]]|$)/dtoverlay=heltec-hc01p-spi\1/' "$BOOT/distroconfig.txt"
 grep -q '^dtoverlay=heltec-hc01p-spi' "$BOOT/distroconfig.txt" || {
 	echo "distroconfig.txt has no dtoverlay=mm610x-spi line - is this the mm6108-spi image?"
 	exit 1
